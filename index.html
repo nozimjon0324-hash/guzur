@@ -247,7 +247,7 @@ async function online(){
     const db=await Promise.race([claude.use('db'),new Promise(r=>setTimeout(r,15000,null))]);
     if(!db)throw Error('db');return dbNet(db);
   }
-  return mqttNet();
+  return import('./net.js').then(m=>m.connect(),()=>mqttNet());
 }
 
 /* HOLAT */
